@@ -2,10 +2,19 @@ from pydantic_settings import BaseSettings
 
 
 class Settings(BaseSettings):
-    siigo_username: str
-    siigo_access_key: str
+    # Siigo credentials — optional when using multi-client DB
+    siigo_username: str | None = None
+    siigo_access_key: str | None = None
+
     anthropic_api_key: str
     siigo_api_base_url: str = "https://api.siigo.com"
+
+    # Fernet key for encrypting stored credentials
+    encryption_key: str
+
+    # Downloads directory for DIAN documents
+    downloads_dir: str = "/tmp/dian_downloads"
+
     host: str = "0.0.0.0"
     port: int = 8000
 

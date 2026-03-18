@@ -8,3 +8,5 @@ dist/
 build/
 .pytest_cache/
 uploads/
+*.db
+siigo_clients.db

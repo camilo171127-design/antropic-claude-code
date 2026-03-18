@@ -36,6 +36,7 @@ class ExtractedInvoiceData(BaseModel):
 class InvoiceConfirmation(BaseModel):
     """User-confirmed invoice data ready to send to Siigo."""
     extraction_id: str
+    client_name: str
     confirmed_data: ExtractedInvoiceData
     document_id: int | None = None
 

@@ -4,10 +4,15 @@ from app.config import settings
 
 
 class SiigoClient:
-    """Client for the Siigo REST API."""
+    """Client for the Siigo REST API.
 
-    def __init__(self) -> None:
+    Accepts explicit credentials so it can be instantiated per-client.
+    """
+
+    def __init__(self, username: str, access_key: str) -> None:
         self._base_url = settings.siigo_api_base_url
+        self._username = username
+        self._access_key = access_key
         self._token: str | None = None
 
     async def _authenticate(self) -> str:
@@ -16,8 +21,8 @@ class SiigoClient:
             response = await client.post(
                 f"{self._base_url}/auth",
                 json={
-                    "username": settings.siigo_username,
-                    "access_key": settings.siigo_access_key,
+                    "username": self._username,
+                    "access_key": self._access_key,
                 },
             )
             response.raise_for_status()
